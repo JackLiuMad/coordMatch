@@ -1,0 +1,129 @@
+{
+  "space_version": "v1.0",
+  "text_norm_version": "tn-v1.0",
+  "origin_char": "零",
+  "active_dims": 64,
+  "primary_metric": "euclidean",
+  "block_weights": {
+    "g": 0.05,
+    "p": 0.05,
+    "r": 0.1,
+    "s": 0.25,
+    "l": 0.0,
+    "c": 0.0
+  },
+  "recall_weights": {
+    "trie": 0.2,
+    "inv": 0.3,
+    "n2": 0.25,
+    "n3": 0.25
+  },
+  "sphere_actual_sizes": {
+    "L1": 12,
+    "L2": 95,
+    "L3": 1425,
+    "L4_max": 151
+  },
+  "sphere_errors": {
+    "L2": {
+      "n": 95,
+      "cv": 0.1409,
+      "upper": 0.2114,
+      "status": "pass"
+    },
+    "L3": {
+      "n": 1425,
+      "cv": 0.1897,
+      "upper": 0.2845,
+      "status": "pass"
+    },
+    "L4": {
+      "n": 151,
+      "cv": 0.0,
+      "upper": 0.0,
+      "status": "pass",
+      "note": "analytic solution"
+    }
+  },
+  "seg_offsets": {
+    "G": [
+      0,
+      2
+    ],
+    "P": [
+      2,
+      4
+    ],
+    "R": [
+      4,
+      7
+    ],
+    "S": [
+      7,
+      13
+    ],
+    "L": [
+      13,
+      17
+    ],
+    "C": [
+      17,
+      21
+    ]
+  },
+  "id_total_length": 21,
+  "s_segment_chars": 6,
+  "coord_full_dim": 192,
+  "total_chars": 4721,
+  "unique_ids": 4772,
+  "segment_status": {
+    "G": {
+      "enabled": true,
+      "source": "chinese-characters-decomposition",
+      "structure_types": 11,
+      "stroke_buckets": 5
+    },
+    "P": {
+      "enabled": true,
+      "source": "pypinyin 0.55.0",
+      "initial_classes": 6,
+      "final_classes": 6
+    },
+    "R": {
+      "enabled": true,
+      "source": "GF0011-2009 + chinese_dictionary",
+      "semantic_classes": 6,
+      "radical_ids": 202
+    },
+    "S": {
+      "enabled": true,
+      "source": "semantic_tree (cilin)"
+    },
+    "L": {
+      "enabled": false,
+      "note": "path2 reserved"
+    },
+    "C": {
+      "enabled": false,
+      "note": "path2 reserved"
+    }
+  },
+  "data_files": {
+    "char_coordinate": {
+      "file": "data/char_coordinate.csv",
+      "sha256": "e8faaaaf7b26fccfdc9a7bbd3cbf0aa2d6fb1285306f7836699dd9d60f7a2629",
+      "size_bytes": 12200511
+    },
+    "char_features": {
+      "file": "data/char_features.csv",
+      "sha256": "f013be36cc4d24c6bb7495c6e1f30980ef6228049b1c08ddf2fbb987ebf2d603",
+      "size_bytes": 374096
+    },
+    "char_id_map": {
+      "file": "data/char_id_map.csv",
+      "sha256": "2eb5adddb019d5d0a4e52f7ef36ae2c7b9156192af451329c591a534a8452ace",
+      "size_bytes": 160452
+    }
+  },
+  "created_at": "2026-11-02"
+}

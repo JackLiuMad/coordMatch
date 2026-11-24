@@ -1,0 +1,1 @@
+"""L0 Core: 内核层。只依赖标准库 + pydantic，不依赖 numpy/pandas/任何存储库。"""

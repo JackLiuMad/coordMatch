@@ -1,0 +1,79 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: coordmatch_test
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+
+    env:
+      PG_URL: "postgresql://postgres:test@localhost:5432/coordmatch_test"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install coordmatch
+        run: pip install -e ".[dev]" && pip install psycopg2-binary pyarrow
+
+      - name: Install coordmatch-data
+        run: pip install -e ./coordmatch-data
+
+      - name: Run full test suite
+        run: python -m pytest --tb=short -q
+        env:
+          PYTHONPATH: "src:coordmatch-data/src"
+
+      - name: Run PG/Parquet verification
+        run: python scripts/verify_pg_parquet.py
+        env:
+          PYTHONPATH: "src:coordmatch-data/src"
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: pip install build twine
+
+      - name: Build coordmatch
+        run: python -m build
+
+      - name: Build coordmatch-data
+        run: cd coordmatch-data && python -m build
+
+      - name: Publish coordmatch
+        run: twine upload dist/*
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+
+      - name: Publish coordmatch-data
+        run: cd coordmatch-data && twine upload dist/*
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_DATA_API_TOKEN }}

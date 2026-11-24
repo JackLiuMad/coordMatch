@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coordmatch"
+version = "1.0.0"
+description = "字级语义坐标匹配模块 · 路径1（结构化精确/顺序敏感召回通道）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "云码道" }]
+keywords = ["semantic-matching", "chinese-nlp", "coordinate-matching", "form-variant", "rerank"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Linguistic",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "numpy>=2.0,<3.0",
+    "pandas>=2.0,<4.0",
+    "pydantic>=2.0,<3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/coordmatch/coordmatch"
+Documentation = "https://github.com/coordmatch/coordmatch#readme"
+Issues = "https://github.com/coordmatch/coordmatch/issues"
+Changelog = "https://github.com/coordmatch/coordmatch/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+parquet = ["pyarrow"]
+pg = ["psycopg2-binary"]
+fastdtw = ["fastdtw"]
+normalizer = ["opencc-python-reimplemented"]
+data = ["coordmatch-data>=1.0.0"]
+dev = ["pytest", "pytest-cov", "ruff", "black", "mypy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
