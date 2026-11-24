@@ -40,6 +40,8 @@ from coordmatch.service.api.match import MatchEngine
 from coordmatch.engine.permission import UserContext
 from coordmatch.sharding.multi_shard_engine import MultiShardEngine
 
+from hardware_info import print_hardware_info
+
 # ── 配置 ──
 DATA_DIR = ROOT / "coordmatch-data" / "src" / "coordmatch_data" / "data"
 BENCH_DIR = ROOT / "data" / "benchmark"
@@ -781,6 +783,8 @@ def main():
     print("横向对比测试：coordmatch vs BM25")
     print("=" * 60)
 
+    hw_info = print_hardware_info()
+
     # ── 数据生成 ──
     entries_path = BENCH_DIR / "entries.json"
     if not args.skip_build or not entries_path.exists():
@@ -841,6 +845,8 @@ def main():
     print("\n" + "=" * 60)
     print("横向对比测试报告")
     print("=" * 60)
+    from hardware_info import format_hardware_info
+    print(f"测试环境: {format_hardware_info(hw_info)}")
     print(f"\n{'场景':<20} {'指标':<15} {'coordmatch':<15} {'BM25':<15} {'目标':<15}")
     print("-" * 80)
 

@@ -24,6 +24,8 @@ from coordmatch.engine.reranker import rerank
 from coordmatch.core.contract import SEG_OFFSETS
 from coordmatch.core.config import get_data_dir
 
+from hardware_info import print_hardware_info, format_hardware_info
+
 
 def generate_entries(n: int, chars: list[str], seed: int = 42) -> list[str]:
     rng = random.Random(seed)
@@ -102,6 +104,8 @@ def run_benchmark(n_entries: int = 100000, n_queries: int = 100):
     import tracemalloc
     root = Path(__file__).resolve().parent.parent
     data_dir = get_data_dir()
+
+    hw_info = print_hardware_info()
 
     print(f"[压测] 加载字符数据...")
     char_id_map, char_coord_map = load_char_data(data_dir)
@@ -227,6 +231,7 @@ def run_benchmark(n_entries: int = 100000, n_queries: int = 100):
     n3_p99 = sorted(n3_times)[int(len(n3_times) * 0.99)]
 
     print(f"\n[压测] 结果 ({n_entries} 条目, {n_queries} 查询):")
+    print(f"  测试环境: {format_hardware_info(hw_info)}")
     print(f"  索引耗时: {t_index:.2f}s ({n_entries / t_index:.0f} 条/s)")
     print(f"  索引构建: {t_build:.2f}s")
     print(f"  DB 文件大小: {db_path.stat().st_size / 1024 / 1024:.1f} MB")

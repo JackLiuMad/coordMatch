@@ -91,6 +91,8 @@ python examples/real_world_civil_law.py
 | **SQLite（默认）** | 95ms | 73ms | 797 条/s | 开发、单机、测试、小规模 |
 | PG（生产选项） | 45ms | 30ms | ~2000 条/s | 大并发、大规模、低延迟要求 |
 
+**测试环境**：Intel i7-8700K (6核12线程, 3.70GHz), 32GB RAM, Windows 10, Python 3.13。使用更高配置的设备（更多核心、更快 CPU、更大内存）可获得更优的 P99 和吞吐表现。
+
 **边界建议**：
 - SQLite P99 = 95ms（10 万条目），接近 100ms 阈值
 - PG P99 = 45ms，快 2 倍
@@ -143,7 +145,7 @@ integration/ L5 集成测试
 | contract | 100% | 100% | +0% |
 | **总体 Top-10** | **100%** | **93%** | **+7%** |
 
-P99 = 44.6ms（PG）/ 95.1ms（SQLite），均 < 100ms 达标。
+P99 = 44.6ms（PG）/ 95.1ms（SQLite），均 < 100ms 达标。（测试环境：i7-8700K, 32GB RAM, Win10, Python 3.13）
 
 ### P4 LLM 引用准确率（可选验证，不作门槛）
 
