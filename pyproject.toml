@@ -29,10 +29,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/coordmatch/coordmatch"
-Documentation = "https://github.com/coordmatch/coordmatch#readme"
-Issues = "https://github.com/coordmatch/coordmatch/issues"
-Changelog = "https://github.com/coordmatch/coordmatch/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/JackLiuMad/coordMatch"
+Documentation = "https://github.com/JackLiuMad/coordMatch#readme"
+Issues = "https://github.com/JackLiuMad/coordMatch/issues"
+Changelog = "https://github.com/JackLiuMad/coordMatch/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 parquet = ["pyarrow"]
